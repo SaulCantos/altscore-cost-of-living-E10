@@ -1,0 +1,30 @@
+import pandas as pd
+
+pd.set_option("display.max_columns", None)
+pd.set_option("display.width", 200)
+
+print("=" * 60)
+print("TRAIN")
+print("=" * 60)
+train = pd.read_csv("train.csv")
+print("Filas y columnas:", train.shape)
+print("\nColumnas y tipos:\n", train.dtypes)
+print("\nPrimeras filas:\n", train.head())
+print("\nEstadísticas:\n", train.describe())
+
+print("\n" + "=" * 60)
+print("TEST")
+print("=" * 60)
+test = pd.read_csv("test.csv")
+print("Filas y columnas:", test.shape)
+print("\nColumnas y tipos:\n", test.dtypes)
+print("\nPrimeras filas:\n", test.head())
+
+print("\n" + "=" * 60)
+print("MOBILITY")
+print("=" * 60)
+mob = pd.read_parquet("mobility_data.parquet")
+print("Filas y columnas:", mob.shape)
+print("\nColumnas y tipos:\n", mob.dtypes)
+print("\nPrimeras filas:\n", mob.head(10))
+print("\nNulos por columna:\n", mob.isna().sum())
